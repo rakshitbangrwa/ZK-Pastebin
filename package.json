@@ -1,0 +1,7 @@
+{
+  "name": "zk-pastebin",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "@highlightjs/cdn-assets": "11.11.1" },
+  "engines": { "node": ">=24" }
+}
