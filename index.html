@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sealed paste</title>
+  <link rel="stylesheet" href="/hljs.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/">Sealed paste</a>
+      <p>Encrypted in your browser. The server can’t read it.</p>
+    </header>
+
+    <form id="create" hidden>
+      <textarea id="text" aria-label="Your text or code" placeholder="Paste text or code here" required spellcheck="false"></textarea>
+      <div class="options">
+        <label>Language
+          <select id="lang">
+            <option value="plaintext">Plain text</option><option>javascript</option><option>typescript</option>
+            <option>python</option><option>java</option><option>c</option><option>cpp</option><option value="xml">HTML / XML</option>
+            <option>css</option><option>sql</option><option>bash</option><option>json</option><option>go</option><option>rust</option>
+          </select>
+        </label>
+        <label>Expires in
+          <select id="ttl">
+            <option value="10m">10 minutes</option><option value="1h" selected>1 hour</option>
+            <option value="1d">1 day</option><option value="7d">7 days</option>
+          </select>
+        </label>
+        <label>Password (optional)<input id="password" type="password" autocomplete="new-password"></label>
+      </div>
+      <label class="check"><input id="burn" type="checkbox"> Burn after reading</label>
+      <button>Seal and create link</button>
+    </form>
+
+    <section id="share" hidden>
+      <h1>Your link is ready</h1>
+      <input id="link" readonly aria-label="Share link">
+      <button id="copy" type="button">Copy link</button>
+      <p>Anyone with the full link can open it. If you set a password, send it separately.</p>
+    </section>
+
+    <section id="gate" hidden>
+      <h1>A sealed paste</h1>
+      <p id="warning"></p>
+      <form id="open">
+        <label id="pwrow">Password<input id="openpw" type="password"></label>
+        <button>Open paste</button>
+      </form>
+    </section>
+
+    <pre id="view" hidden><code id="output" class="hljs"></code></pre>
+    <p id="status" role="status"></p>
+  </main>
+  <script src="/hljs.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
